@@ -1,17 +1,15 @@
-import { PublicStackParamsList } from "@/routes/PublicRoutes";
-import { useNavigation } from "@react-navigation/native";
-import { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { Text, TouchableOpacity, View } from "react-native";
+import { DismissKeyboardView } from "@/components/DismissKeyboard";
+import { View } from "react-native";
+import { RegisterForm } from "./RegisterForm";
+import { AuthHeader } from "@/components/AuthHeader";
 
-export function Register(){
-  const navigation =
-      useNavigation<NativeStackNavigationProp<PublicStackParamsList>>();
+export function Register() {
   return (
-    <View>
-      <Text>Tela de registro</Text>
-      <TouchableOpacity onPress={() => navigation.goBack()}>
-        <Text>voltar</Text>
-      </TouchableOpacity>
-    </View>
-  )
+    <DismissKeyboardView>
+      <View className="flex-1 w-[82%] self-center">
+        <AuthHeader/>
+        <RegisterForm/>
+      </View>
+    </DismissKeyboardView>
+  );
 }
