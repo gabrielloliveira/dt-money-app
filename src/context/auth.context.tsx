@@ -22,17 +22,15 @@ export function AuthContextProvider({ children }: { children: ReactNode }) {
 
   async function handleAuthenticate(userData: LoginFormParams) {
     const { token, user } = await authService.authenticate(userData);
-    console.log(token, user);
     setUser(user);
     setToken(token);
   }
 
-  async function handleRegister({
-    name,
-    email,
-    password,
-    confirmPassword,
-  }: RegisterFormParams) {}
+  async function handleRegister(userData: RegisterFormParams) {
+    const {token, user} = await authService.registerUser(userData);
+    setUser(user);
+    setToken(token);
+  }
 
   function handleLogout() {}
 
