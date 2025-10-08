@@ -3,20 +3,20 @@ import { PublicRoutes } from "./PublicRoutes";
 import { useCallback, useState } from "react";
 import { PrivateRoutes } from "./PrivateRoutes";
 import { SystemBars } from "react-native-edge-to-edge";
+import { useAuthContext } from "@/context/auth.context";
 
 function NavigationRoutes() {
-  const [user, setUser] = useState(undefined);
-
+  const { token, user } = useAuthContext();
   const Routes = useCallback(() => {
-    if (!user) {
+    if (!user || !token) {
       return <PublicRoutes />;
     }
     return <PrivateRoutes />;
-  }, [user]);
+  }, [user, token]);
 
   return (
     <NavigationContainer>
-      <SystemBars style="light"/>
+      <SystemBars style="light" />
       <Routes />
     </NavigationContainer>
   );

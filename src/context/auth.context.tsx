@@ -1,9 +1,11 @@
 import { createContext, ReactNode, useContext, useState } from "react";
 import { LoginFormParams } from "@/screens/Login/LoginForm";
 import { RegisterFormParams } from "@/screens/Register/RegisterForm";
+import * as authService from "@/shared/services/dt-money/auth.service";
+import { IUser } from "@/shared/interfaces/user.interface";
 
 export type AuthContextType = {
-  user: null;
+  user: IUser | null;
   token: string | null;
   handleAuthenticate: (params: LoginFormParams) => Promise<void>;
   handleRegister: (params: RegisterFormParams) => Promise<void>;
@@ -15,10 +17,15 @@ export const AuthContext = createContext<AuthContextType>(
 );
 
 export function AuthContextProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState(null);
-  const [token, setToken] = useState(null);
+  const [user, setUser] = useState<IUser | null>(null);
+  const [token, setToken] = useState<string | null>(null);
 
-  async function handleAuthenticate({ email, password }: LoginFormParams) {}
+  async function handleAuthenticate(userData: LoginFormParams) {
+    const { token, user } = await authService.authenticate(userData);
+    console.log(token, user);
+    setUser(user);
+    setToken(token);
+  }
 
   async function handleRegister({
     name,
