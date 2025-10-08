@@ -4,6 +4,8 @@ import { PublicStackParamsList } from "@/routes/PublicRoutes";
 import { NavigationProp, useNavigation } from "@react-navigation/native";
 import { useForm } from "react-hook-form";
 import { Text, View } from "react-native";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { schema } from "./schema";
 
 export interface RegisterFormParams {
   email: string;
@@ -17,8 +19,18 @@ export function RegisterForm() {
     control,
     handleSubmit,
     formState: { isSubmitting },
-  } = useForm<RegisterFormParams>();
+  } = useForm<RegisterFormParams>({
+    defaultValues: {
+      name: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
+    },
+    resolver: yupResolver(schema),
+  });
   const navigation = useNavigation<NavigationProp<PublicStackParamsList>>();
+
+  async function onSubmit() {}
   return (
     <>
       <AppInput
@@ -55,7 +67,9 @@ export function RegisterForm() {
       />
 
       <View className="flex-1 justify-between mt-8 mb-6 min-h-[250px]">
-        <AppButton iconName="arrow-forward">Cadastrar</AppButton>
+        <AppButton iconName="arrow-forward" onPress={handleSubmit(onSubmit)}>
+          Cadastrar
+        </AppButton>
         <View>
           <Text className="mb-6 text-gray-300 text-base">
             Já tem uma conta?
