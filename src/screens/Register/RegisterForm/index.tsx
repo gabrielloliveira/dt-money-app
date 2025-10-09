@@ -3,11 +3,12 @@ import { AppInput } from "@/components/AppInput";
 import { PublicStackParamsList } from "@/routes/PublicRoutes";
 import { NavigationProp, useNavigation } from "@react-navigation/native";
 import { useForm } from "react-hook-form";
-import { Text, View } from "react-native";
+import { ActivityIndicator, Text, View } from "react-native";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { schema } from "./schema";
 import { useAuthContext } from "@/context/auth.context";
-import { AxiosError } from "axios";
+import { useHandlerError } from "@/shared/hooks/useHandlerError";
+import { colors } from "@/shared/colors";
 
 export interface RegisterFormParams {
   email: string;
@@ -31,15 +32,14 @@ export function RegisterForm() {
     resolver: yupResolver(schema),
   });
   const { handleRegister } = useAuthContext();
+  const { handlerError } = useHandlerError();
   const navigation = useNavigation<NavigationProp<PublicStackParamsList>>();
 
   async function onSubmit(userData: RegisterFormParams) {
     try {
       await handleRegister(userData);
     } catch (error) {
-      if (error instanceof AxiosError) {
-        console.log(error.response?.data);
-      }
+      handlerError(error, "Falha ao se cadastrar");
     }
   }
   return (
@@ -79,7 +79,11 @@ export function RegisterForm() {
 
       <View className="flex-1 justify-between mt-8 mb-6 min-h-[250px]">
         <AppButton iconName="arrow-forward" onPress={handleSubmit(onSubmit)}>
-          Cadastrar
+          {isSubmitting ? (
+            <ActivityIndicator color={colors.white} />
+          ) : (
+            "Cadastrar"
+          )}
         </AppButton>
         <View>
           <Text className="mb-6 text-gray-300 text-base">

@@ -3,13 +3,12 @@ import { AppInput } from "@/components/AppInput";
 import { PublicStackParamsList } from "@/routes/PublicRoutes";
 import { NavigationProp, useNavigation } from "@react-navigation/native";
 import { useForm } from "react-hook-form";
-import { Text, View } from "react-native";
+import { ActivityIndicator, Text, View } from "react-native";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { schema } from "./schema";
 import { useAuthContext } from "@/context/auth.context";
-import { AxiosError } from "axios";
-import { useSnackbarContext } from "@/context/snackbar.context";
-import { AppError } from "@/shared/helpers/AppError";
+import { useHandlerError } from "@/shared/hooks/useHandlerError";
+import { colors } from "@/shared/colors";
 
 export interface LoginFormParams {
   email: string;
@@ -29,19 +28,14 @@ export function LoginForm() {
     resolver: yupResolver(schema),
   });
   const { handleAuthenticate } = useAuthContext();
-  const { notify } = useSnackbarContext();
+  const { handlerError } = useHandlerError();
   const navigation = useNavigation<NavigationProp<PublicStackParamsList>>();
 
   async function onSubmit(userData: LoginFormParams) {
     try {
       await handleAuthenticate(userData);
     } catch (error) {
-      if (error instanceof AppError) {
-        notify({
-          message: error.message,
-          type: "error",
-        });
-      }
+      handlerError(error, "Falha ao logar");
     }
   }
   return (
@@ -65,7 +59,7 @@ export function LoginForm() {
 
       <View className="flex-1 justify-between mt-8 mb-6 min-h-[250px]">
         <AppButton iconName="arrow-forward" onPress={handleSubmit(onSubmit)}>
-          Login
+          {isSubmitting ? <ActivityIndicator color={colors.white} /> : "Login"}
         </AppButton>
         <View>
           <Text className="mb-6 text-gray-300 text-base">
