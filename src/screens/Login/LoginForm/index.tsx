@@ -8,6 +8,8 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { schema } from "./schema";
 import { useAuthContext } from "@/context/auth.context";
 import { AxiosError } from "axios";
+import { useSnackbarContext } from "@/context/snackbar.context";
+import { AppError } from "@/shared/helpers/AppError";
 
 export interface LoginFormParams {
   email: string;
@@ -27,15 +29,18 @@ export function LoginForm() {
     resolver: yupResolver(schema),
   });
   const { handleAuthenticate } = useAuthContext();
+  const { notify } = useSnackbarContext();
   const navigation = useNavigation<NavigationProp<PublicStackParamsList>>();
 
   async function onSubmit(userData: LoginFormParams) {
     try {
       await handleAuthenticate(userData);
     } catch (error) {
-      console.log(error);
-      if(error instanceof AxiosError){
-        console.log(error.response?.data);
+      if (error instanceof AppError) {
+        notify({
+          message: error.message,
+          type: "error",
+        });
       }
     }
   }
