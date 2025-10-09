@@ -47,6 +47,8 @@ export function AuthContextProvider({ children }: { children: ReactNode }) {
 
   async function handleLogout() {
     await AsyncStorage.removeItem(ASYNC_STORAGE_KEY);
+    setUser(null);
+    setToken(null);
   }
 
   async function handleRestoreUserSession() {
