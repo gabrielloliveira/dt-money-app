@@ -1,14 +1,15 @@
 import { useEffect } from "react";
-import { Text, TouchableOpacity } from "react-native";
+import { FlatList, Text, TouchableOpacity } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { AppHeader } from "@/components/AppHeader";
 import { useAuthContext } from "@/context/auth.context";
 import { useTransactionContext } from "@/context/transaction.context";
 import { useHandlerError } from "@/shared/hooks/useHandlerError";
+import { ListHeader } from "./ListHeader";
 
 export function Home() {
   const { handleLogout } = useAuthContext();
-  const { fetchCategories } = useTransactionContext();
+  const { fetchCategories, fetchTransactions } = useTransactionContext();
   const { handlerError } = useHandlerError();
 
   async function handleFetchCategories() {
@@ -21,17 +22,18 @@ export function Home() {
 
   useEffect(() => {
     (async () => {
-      await handleFetchCategories();
+      await Promise.all([handleFetchCategories(), fetchTransactions()]);
     })();
   }, []);
 
   return (
     <SafeAreaView className="flex-1 bg-background-primary">
-      <AppHeader />
-      <Text>Home Screen</Text>
-      <TouchableOpacity onPress={handleLogout}>
-        <Text>Logout</Text>
-      </TouchableOpacity>
+      <FlatList
+        ListHeaderComponent={<ListHeader />}
+        className="bg-background-secondary"
+        data={[]}
+        renderItem={() => <></>}
+      />
     </SafeAreaView>
   );
 }
