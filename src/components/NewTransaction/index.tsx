@@ -6,6 +6,7 @@ import { colors } from "@/shared/colors";
 import { useBottomSheetContext } from "@/context/bottomsheet.context";
 import CurrencyInput from "react-native-currency-input";
 import { TransactionSelectTypeSelector } from "../SelectType";
+import { SelectCategoryModal } from "../SelectCategoryModal";
 
 export function NewTransaction() {
   const { closeBottomSheet } = useBottomSheetContext();
@@ -58,6 +59,12 @@ export function NewTransaction() {
           onChangeValue={(value) => {
             setTransactionData("value", value ?? 0);
           }}
+        />
+        <SelectCategoryModal
+          selectedCategory={transaction.categoryId}
+          onSelect={(categoryId) =>
+            setTransactionData("categoryId", categoryId)
+          }
         />
         <TransactionSelectTypeSelector
           typeId={transaction.typeId}
