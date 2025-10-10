@@ -5,6 +5,7 @@ import { MaterialIcons } from "@expo/vector-icons";
 import { colors } from "@/shared/colors";
 import { useBottomSheetContext } from "@/context/bottomsheet.context";
 import CurrencyInput from "react-native-currency-input";
+import { TransactionSelectTypeSelector } from "../SelectType";
 
 export function NewTransaction() {
   const { closeBottomSheet } = useBottomSheetContext();
@@ -57,6 +58,10 @@ export function NewTransaction() {
           onChangeValue={(value) => {
             setTransactionData("value", value ?? 0);
           }}
+        />
+        <TransactionSelectTypeSelector
+          typeId={transaction.typeId}
+          setTransactionType={(typeId) => setTransactionData("typeId", typeId)}
         />
       </View>
     </View>
