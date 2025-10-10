@@ -3,6 +3,7 @@ import { Snackbar } from "@/components/Snackbar";
 import { AuthContextProvider } from "@/context/auth.context";
 import { BottomSheetProvider } from "@/context/bottomsheet.context";
 import { SnackbarContextProvider } from "@/context/snackbar.context";
+import { TransactionContextProvider } from "@/context/transaction.context";
 import NavigationRoutes from "@/routes";
 import "@/styles/global.css";
 
@@ -11,10 +12,12 @@ export default function App() {
     <GestureHandlerRootView className="flex-1">
       <SnackbarContextProvider>
         <AuthContextProvider>
-          <BottomSheetProvider>
-            <NavigationRoutes />
-            <Snackbar />
-          </BottomSheetProvider>
+          <TransactionContextProvider>
+            <BottomSheetProvider>
+              <NavigationRoutes />
+              <Snackbar />
+            </BottomSheetProvider>
+          </TransactionContextProvider>
         </AuthContextProvider>
       </SnackbarContextProvider>
     </GestureHandlerRootView>

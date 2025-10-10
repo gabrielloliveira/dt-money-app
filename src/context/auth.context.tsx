@@ -15,7 +15,7 @@ export type AuthContextType = {
   handleRestoreUserSession: () => Promise<string | null>;
 };
 
-const ASYNC_STORAGE_KEY = "@dt-money-app:auth";
+export const ASYNC_STORAGE_KEY = "@dt-money-app:auth";
 
 export const AuthContext = createContext<AuthContextType>(
   {} as AuthContextType,
